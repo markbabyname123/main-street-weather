@@ -2,7 +2,7 @@
 
 Hyperlocal weather for small towns: current conditions, the next 24 hours, a 7-day forecast, the weekend outlook and 30-year climate averages for any U.S. town or ZIP code.
 
-- Live: https://main-street-weather.pages.dev/  (Cloudflare Pages project `main-street-weather`, account c52d4a99df796c54e477605f02dbfcf8)
+- Live: https://mainstreetweather.com/  (Cloudflare Pages project `main-street-weather`, account c52d4a99df796c54e477605f02dbfcf8)
 - Owner: DRV Staffing LLC (Daniel Vahab). Cost: $0 (GitHub Actions free minutes + Cloudflare Pages free tier).
 - Updates: GitHub Actions workflow `.github/workflows/update.yml`, weekly health check and redeploy (forecasts load live on every visit), plus a manual **Run workflow** button (Actions tab). It refreshes the data, rebuilds and redeploys. Nothing depends on any personal computer or assistant.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://main-street-weather.pages.dev/sitemap.xml
+Sitemap: https://mainstreetweather.com/sitemap.xml

@@ -6,7 +6,7 @@ It never fails the run."""
 import json, os
 from datautil import fetch_json, status, warn, ROOT
 
-UA = {"User-Agent": "(main-street-weather.pages.dev, daniel@drvstaffing.com)", "Accept": "application/geo+json"}
+UA = {"User-Agent": "(mainstreetweather.com, daniel@drvstaffing.com)", "Accept": "application/geo+json"}
 res = {}
 try:
     pt = fetch_json("https://api.weather.gov/points/30.3107,-104.0255", headers=UA)["properties"]
