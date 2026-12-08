@@ -164,7 +164,7 @@
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Main Street Weather", "url": "https://main-street-weather.pages.dev/", "description": "Hyperlocal weather for small towns: current conditions, the next 24 hours, a 7-day forecast, the weekend outlook and 30-year climate averages for any U.S. town or ZIP code.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "DRV Staffing LLC", "email": "daniel@drvstaffing.com"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Main Street Weather", "url": "https://main-street-weather.pages.dev/", "description": "Hyperlocal weather for small towns: current conditions, the next 24 hours, a 7-day forecast, the weekend outlook and 30-year climate averages for any U.S. town or ZIP code.", "applicationCategory": "WeatherApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isBasedOn": ["https://open-meteo.com/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Main Street Weather", "url": "https://main-street-weather.pages.dev/", "description": "Hyperlocal weather for small towns: current conditions, the next 24 hours, a 7-day forecast, the weekend outlook and 30-year climate averages for any U.S. town or ZIP code.", "applicationCategory": "WeatherApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isBasedOn": ["https://www.weather.gov/documentation/services-web-api", "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html", "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRPEEB9XNG"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FRPEEB9XNG');</script>
 <!-- AdSense is OFF: paste your publisher ID (ca-pub-...) into "adsense_client" in site.config.json and the build adds the AdSense script here. -->
@@ -198,7 +198,7 @@
 <div class="hero">
   <div class="wrap">
     <h1>Weather for the towns the big sites skip.</h1>
-    <p class="lede">Search any U.S. town or ZIP code for its current conditions, hourly and 7-day forecast, weekend outlook, and 30-year climate averages — pulled fresh from Open-Meteo every time the page loads.</p>
+    <p class="lede">Search any U.S. town or ZIP code for its current conditions, hourly and 7-day forecast, weekend outlook, and 30-year climate averages — pulled fresh from the National Weather Service every time the page loads.</p>
     <form class="search-row" id="searchForm" autocomplete="off">
       <div class="search-box">
         <label class="sr-only" for="searchInput" style="position:absolute;left:-9999px">Town name or ZIP code</label>
@@ -271,7 +271,7 @@
 
   <section aria-labelledby="climateHeading">
     <h2 id="climateHeading">Climate averages, 1991–2020</h2>
-    <p class="section-note" id="climateNote">Thirty years of daily records from the Open-Meteo archive, averaged by month for this exact spot.</p>
+    <p class="section-note" id="climateNote">NOAA 1991–2020 U.S. Climate Normals from the nearest weather station.</p>
     <div class="card climate">
       <div id="climateChart"><p class="section-note">Loading 30 years of history…</p></div>
       <div class="legend">
@@ -294,7 +294,7 @@
         </div>
         <div>
           <h3>Where it comes from</h3>
-          <p>Forecasts and town search come from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, which combines NOAA and other national weather models. Data is licensed CC BY 4.0. Open-Meteo's free API tier is for non-commercial use.</p>
+          <p>Forecasts and current conditions come from the <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">National Weather Service API</a> (api.weather.gov). Town and ZIP search uses the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html" target="_blank" rel="noopener">U.S. Census Bureau Gazetteer</a>, and the monthly climate averages are the <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals" target="_blank" rel="noopener">NOAA 1991–2020 U.S. Climate Normals</a>. All three are U.S. government works in the public domain.</p>
         </div>
         <div>
           <h3>Severe weather</h3>
@@ -308,7 +308,7 @@
 
 <footer>
   <div class="wrap">
-    Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), combining NOAA and other national weather models. Forecasts are model guidance, not official warnings — for severe weather, follow your local National Weather Service office.
+    Forecasts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>. Town and ZIP lookup: U.S. Census Bureau. Climate averages: NOAA 1991–2020 U.S. Climate Normals. All public domain. Forecasts are guidance, not official warnings — for severe weather, follow your local National Weather Service office.
   </div>
 </footer>
 
@@ -341,8 +341,20 @@
     80:"Light showers",81:"Showers",82:"Violent showers",85:"Snow showers",86:"Snow showers",
     95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"
   };
-  function condText(code){ return CODES[code]||"—"; }
+  function condText(code){ if(typeof code==="string") return code||"—"; return CODES[code]||"—"; }
+  function iconKindText(s,isDay){
+    s=(s||"").toLowerCase();
+    if(/thunder|t-storm/.test(s)) return "thunder";
+    if(/snow|sleet|ice|flurr|blizzard|wintry|freezing/.test(s)) return "snow";
+    if(/rain|shower|drizzle/.test(s)) return "rain";
+    if(/fog|haze|mist|smoke/.test(s)) return "fog";
+    if(/partly|mostly sunny|mostly clear/.test(s)) return "partly";
+    if(/cloud|overcast/.test(s)) return "cloud";
+    if(/sunny|clear|fair|hot|cold|windy|breezy/.test(s)) return isDay===0?"moon":"sun";
+    return "cloud";
+  }
   function iconKind(code,isDay){
+    if(typeof code==="string") return iconKindText(code,isDay);
     if(code===0||code===1) return isDay===0?"moon":"sun";
     if(code===2) return "partly";
     if(code===3) return "cloud";
@@ -364,77 +376,251 @@
     return '<svg class="wicon" '+s+'>'+cloud+'<path d="M26 36 19 47h6l-3 1 9-11h-6l3-1Z" fill="#f2b33d" transform="translate(0,-2)"/></svg>';
   }
 
-  /* ---------- data fetching ---------- */
+  /* ---------- data fetching (National Weather Service + U.S. Census place lists + NOAA normals) ---------- */
+  var STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico",VI:"U.S. Virgin Islands",GU:"Guam",AS:"American Samoa",MP:"Northern Mariana Islands"};
+  var STABBR={}; Object.keys(STATES).forEach(function(k){ STABBR[STATES[k].toLowerCase()]=k; });
+  var NWS="https://api.weather.gov";
+  function nws(path){
+    var url=path.indexOf("http")===0?path:NWS+path;
+    return fetch(url,{headers:{"Accept":"application/geo+json"}}).then(function(r){
+      if(!r.ok){ var e=new Error("nws "+r.status); e.status=r.status; throw e; }
+      return r.json();
+    });
+  }
+  var geoCache={};
+  function loadGeo(name){
+    if(!geoCache[name]) geoCache[name]=fetch("/geo/"+name+".json").then(function(r){ if(!r.ok) throw new Error(name+" "+r.status); return r.json(); })
+      .catch(function(e){ delete geoCache[name]; throw e; });
+    return geoCache[name];
+  }
   function setStatus(msg,isError){
     var el=$("status"); el.textContent=msg||""; el.className="status"+(isError?" error":"");
   }
   function normalizeQuery(q){
-    return q.replace(/\bst\.?\b/gi,"Saint").replace(/\bmt\.?\b/gi,"Mount").replace(/\bft\.?\b/gi,"Fort").trim();
+    return q.replace(/\bst\.?\b/gi,"Saint").replace(/\bmt\.?\b/gi,"Mount").replace(/\bft\.?\b/gi,"Fort").replace(/\s+/g," ").trim();
   }
+  function placeObj(name,st,lat,lon,zip){
+    return {name:name,admin1:STATES[st]||st||"",st:st||"",latitude:lat,longitude:lon,zip:zip||null};
+  }
+  /* Local search over the U.S. Census Bureau Gazetteer (places and ZIP Code areas). Resolves to a list of place objects. */
   function geocode(q){
-    var url="https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&countryCode=US&name="+encodeURIComponent(normalizeQuery(q));
-    return fetch(url).then(function(r){ if(!r.ok) throw new Error("geocoding "+r.status); return r.json(); })
-      .then(function(j){
-        return (j.results||[]).filter(function(x){ return x.feature_code && x.feature_code.indexOf("PPL")===0; });
-      });
-  }
-  function loadPlace(place){
-    state.place=place; state.normals=null;
-    $("main").classList.add("loading");
-    setStatus("Loading forecast for "+place.name+"…");
-    var url="https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude+
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl"+
-      "&hourly=temperature_2m,precipitation_probability,weather_code,is_day"+
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,uv_index_max"+
-      "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=10";
-    fetch(url).then(function(r){ if(!r.ok) throw new Error("forecast "+r.status); return r.json(); })
-      .then(function(j){
-        state.forecast=j;
-        $("main").classList.remove("loading");
-        setStatus("");
-        renderAll();
-        loadNormals(place);
-      })
-      .catch(function(){
-        $("main").classList.remove("loading");
-        setStatus("Couldn't reach Open-Meteo just now. Check your connection and try again.",true);
-        if(!state.forecast){
-          $("currentHeading").textContent="Forecast unavailable";
-          $("summary").textContent="Live data couldn't load. Search for a town above to retry — the forecast refreshes from Open-Meteo on every attempt.";
-          $("climateChart").innerHTML='<p class="section-note">Historical averages are unavailable until the forecast loads.</p>';
+    q=(q||"").trim();
+    var parts=q.split(",").map(function(s){return s.trim();}).filter(Boolean);
+    var wantSt="";
+    if(parts.length>1){ var s=parts[parts.length-1]; wantSt=s.length===2?s.toUpperCase():(STABBR[s.toLowerCase()]||""); if(wantSt) parts.pop(); }
+    var term=parts.join(", ");
+    var m=term.match(/^(\d{5})(-\d{4})?$/);
+    if(m){
+      return loadGeo("zips").then(function(z){
+        for(var i=0;i<z.length;i++) if(z[i][0]===m[1]){
+          var r=z[i];
+          return [placeObj(r[1]||("ZIP "+r[0]),r[2],r[3],r[4],r[0])];
         }
+        return [];
       });
-  }
-  function loadNormals(place){
-    var tz=state.forecast?state.forecast.timezone:"auto";
-    var url="https://archive-api.open-meteo.com/v1/archive?latitude="+place.latitude+"&longitude="+place.longitude+
-      "&start_date=1991-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum"+
-      "&temperature_unit=fahrenheit&precipitation_unit=inch&timezone="+encodeURIComponent(tz);
-    fetch(url).then(function(r){ if(!r.ok) throw new Error("archive "+r.status); return r.json(); })
-      .then(function(j){
-        if(state.place!==place) return;
-        var months=[]; for(var i=0;i<12;i++) months.push({hi:0,lo:0,precip:0,wet:0,n:0,years:{}});
-        var d=j.daily;
-        for(var k=0;k<d.time.length;k++){
-          var m=+d.time[k].slice(5,7)-1, y=d.time[k].slice(0,4), M=months[m];
-          if(d.temperature_2m_max[k]==null) continue;
-          M.hi+=d.temperature_2m_max[k]; M.lo+=d.temperature_2m_min[k];
-          M.precip+=d.precipitation_sum[k]||0;
-          if((d.precipitation_sum[k]||0)>=0.01) M.wet++;
-          M.n++; M.years[y]=1;
-        }
-        state.normals=months.map(function(M){
-          var yrs=Object.keys(M.years).length||30;
-          return {hi:M.hi/M.n, lo:M.lo/M.n, precip:M.precip/yrs, wet:M.wet/yrs};
-        });
-        renderClimate();
-      })
-      .catch(function(){
-        if(state.place!==place) return;
-        $("climateChart").innerHTML='<p class="section-note">Historical averages couldn\'t load right now — the forecast above is unaffected.</p>';
-      });
+    }
+    var t=normalizeQuery(term).toLowerCase();
+    if(!t) return Promise.resolve([]);
+    return loadGeo("places").then(function(pl){
+      var starts=[],contains=[];
+      for(var i=0;i<pl.length;i++){
+        var nm=pl[i][0], low=nm.toLowerCase(), alt=normalizeQuery(nm).toLowerCase();
+        if(wantSt && pl[i][1]!==wantSt) continue;
+        if(low.indexOf(t)===0||alt.indexOf(t)===0) starts.push(pl[i]);
+        else if(low.indexOf(" "+t)>=0||low.indexOf("-"+t)>=0) contains.push(pl[i]);
+      }
+      var list=starts.concat(contains).slice(0,8);
+      return list.map(function(r){ return placeObj(r[0],r[1],r[2],r[3]); });
+    });
   }
 
+  /* time helpers: keep every timestamp as the local wall-clock time of the forecast location */
+  function toLocalIso(iso,tz){
+    var d=new Date(iso);
+    var p={}; new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(x){p[x.type]=x.value;});
+    return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute;
+  }
+  function addDays(ymd,n){ var p=ymd.split("-"); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n)); return d.toISOString().slice(0,10); }
+  function c2f(c){ return c==null?null:c*9/5+32; }
+  function kmh2mph(v){ return v==null?null:v*0.621371; }
+  /* expand NWS gridpoint interval series into hourly values keyed by local ISO hour */
+  function expandSeries(series,tz,conv){
+    var out={};
+    if(!series||!series.values) return out;
+    series.values.forEach(function(v){
+      if(v.value==null) return;
+      var parts=v.validTime.split("/"), start=new Date(parts[0]), dur=parts[1]||"PT1H";
+      var m=dur.match(/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/); var hours=((m&&+m[1])||0)*24+((m&&+m[2])||0); if(!hours) hours=1;
+      for(var h=0;h<hours;h++){
+        var t=new Date(start.getTime()+h*3600000);
+        out[toLocalIso(t.toISOString(),tz).slice(0,13)]=conv?conv(v.value):v.value;
+      }
+    });
+    return out;
+  }
+  function windMax(s){ if(!s) return null; var n=(String(s).match(/\d+/g)||[]).map(Number); return n.length?Math.max.apply(null,n):null; }
+  /* NOAA sunrise/sunset (approximate, public-domain algorithm). Returns UTC Date or null. */
+  function sunTimes(lat,lon,ymd){
+    var p=ymd.split("-"), y=+p[0], mo=+p[1], d=+p[2];
+    var rad=Math.PI/180;
+    var N1=Math.floor(275*mo/9), N2=Math.floor((mo+9)/12), N3=(1+Math.floor((y-4*Math.floor(y/4)+2)/3)), N=N1-N2*N3+d-30;
+    function calc(rise){
+      var lngHour=lon/15;
+      var t=rise?N+((6-lngHour)/24):N+((18-lngHour)/24);
+      var M=0.9856*t-3.289;
+      var L=M+1.916*Math.sin(M*rad)+0.020*Math.sin(2*M*rad)+282.634; L=(L+360)%360;
+      var RA=Math.atan(0.91764*Math.tan(L*rad))/rad; RA=(RA+360)%360;
+      RA=(RA+(Math.floor(L/90)*90-Math.floor(RA/90)*90))/15;
+      var sinDec=0.39782*Math.sin(L*rad), cosDec=Math.cos(Math.asin(sinDec));
+      var cosH=(Math.cos(90.833*rad)-sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
+      if(cosH>1||cosH<-1) return null;
+      var H=rise?360-Math.acos(cosH)/rad:Math.acos(cosH)/rad; H=H/15;
+      var T=H+RA-0.06571*t-6.622;
+      var UT=((T-lngHour)%24+24)%24;
+      return new Date(Date.UTC(y,mo-1,d)+UT*3600000);
+    }
+    return {rise:calc(true),set:calc(false)};
+  }
+  function sunIso(dt,tz){ return dt?toLocalIso(dt.toISOString(),tz):null; }
+
+  function buildForecast(place,pt,fc,hr,grid){
+    var tz=pt.properties.timeZone||"America/Chicago";
+    var H=hr.properties.periods||[];
+    var hourly={time:[],temperature_2m:[],precipitation_probability:[],weather_code:[],is_day:[]};
+    H.forEach(function(p){
+      hourly.time.push(toLocalIso(p.startTime,tz));
+      hourly.temperature_2m.push(p.temperatureUnit==="C"?c2f(p.temperature):p.temperature);
+      hourly.precipitation_probability.push(p.probabilityOfPrecipitation?p.probabilityOfPrecipitation.value:null);
+      hourly.weather_code.push(p.shortForecast||"");
+      hourly.is_day.push(p.isDaytime?1:0);
+    });
+    var gp=grid&&grid.properties?grid.properties:{};
+    var qpf=expandSeries(gp.quantitativePrecipitation,tz,function(v){return v/25.4;});
+    var gust=expandSeries(gp.windGust,tz,kmh2mph);
+    // daily: pair NWS day/night periods by local calendar date
+    var days={}, order=[];
+    (fc.properties.periods||[]).forEach(function(p){
+      var date=toLocalIso(p.startTime,tz).slice(0,10);
+      if(!days[date]){ days[date]={date:date}; order.push(date); }
+      var D=days[date], pop=p.probabilityOfPrecipitation?p.probabilityOfPrecipitation.value:null;
+      var temp=p.temperatureUnit==="C"?c2f(p.temperature):p.temperature;
+      if(p.isDaytime){ D.hi=temp; D.cond=p.shortForecast; D.wind=windMax(p.windSpeed); }
+      else {
+        // a night period that starts after midnight (e.g. "Overnight") belongs to the evening before
+        var lh=+toLocalIso(p.startTime,tz).slice(11,13);
+        if(lh<12) D.loMorning=temp; else D.loTonight=temp;
+        if(!D.cond) D.nightCond=p.shortForecast; if(D.wind==null) D.wind=windMax(p.windSpeed);
+      }
+      if(pop!=null) D.pop=Math.max(D.pop==null?-1:D.pop,pop);
+    });
+    order.sort();
+    var daily={time:[],weather_code:[],temperature_2m_max:[],temperature_2m_min:[],precipitation_probability_max:[],precipitation_sum:[],wind_speed_10m_max:[],wind_gusts_10m_max:[],sunrise:[],sunset:[]};
+    order.forEach(function(date){
+      var D=days[date];
+      var los=[D.loTonight,D.loMorning].filter(function(v){return v!=null;});
+      D.lo=los.length?Math.min.apply(null,los):null;
+      if(D.hi==null||D.lo==null) return; // skip partial days (e.g. the last day, whose night is not published yet)
+      var sum=null; for(var h=0;h<24;h++){ var k=date+"T"+(h<10?"0":"")+h; if(qpf[k]!=null){ sum=(sum||0)+qpf[k]; } }
+      var g=null; for(var h2=0;h2<24;h2++){ var k2=date+"T"+(h2<10?"0":"")+h2; if(gust[k2]!=null) g=Math.max(g==null?-1:g,gust[k2]); }
+      var s=sunTimes(place.latitude,place.longitude,date);
+      daily.time.push(date);
+      daily.weather_code.push(D.cond||D.nightCond||"");
+      daily.temperature_2m_max.push(D.hi); daily.temperature_2m_min.push(D.lo);
+      daily.precipitation_probability_max.push(D.pop!=null&&D.pop>=0?D.pop:null);
+      daily.precipitation_sum.push(sum);
+      daily.wind_speed_10m_max.push(D.wind); daily.wind_gusts_10m_max.push(g);
+      daily.sunrise.push(sunIso(s.rise,tz)); daily.sunset.push(sunIso(s.set,tz));
+    });
+    return {timezone:tz,hourly:hourly,daily:daily,current:null};
+  }
+
+  function obsValue(o,k){ return o&&o[k]&&o[k].value!=null?o[k]:null; }
+  function currentFromObs(obs,tz){
+    var p=obs.properties, t=obsValue(p,"temperature");
+    if(!t || t.unitCode.indexOf("degC")<0) return null;
+    var ts=new Date(p.timestamp);
+    if(Date.now()-ts.getTime()>3*3600000) return null; // stale station reading
+    var feels=null, hi=obsValue(p,"heatIndex"), wc=obsValue(p,"windChill");
+    var tf=c2f(t.value);
+    if(hi&&tf>=80) feels=c2f(hi.value); else if(wc&&tf<=50) feels=c2f(wc.value);
+    var rh=obsValue(p,"relativeHumidity"), ws=obsValue(p,"windSpeed"), wg=obsValue(p,"windGust"), wd=obsValue(p,"windDirection");
+    var pr=obsValue(p,"seaLevelPressure")||obsValue(p,"barometricPressure");
+    return {time:toLocalIso(p.timestamp,tz),temperature_2m:tf,apparent_temperature:feels,
+      relative_humidity_2m:rh?rh.value:null,wind_speed_10m:ws?kmh2mph(ws.value):null,wind_gusts_10m:wg?kmh2mph(wg.value):null,
+      wind_direction_10m:wd?wd.value:null,pressure_hpa:pr?pr.value/100:null,weather_code:p.textDescription||"",source:"observation"};
+  }
+  function currentFromHourly(hourly,tz){
+    if(!hourly.time.length) return null;
+    var nowKey=toLocalIso(new Date().toISOString(),tz).slice(0,13), i=0;
+    for(var k=0;k<hourly.time.length;k++){ if(hourly.time[k].slice(0,13)<=nowKey) i=k; }
+    return {time:hourly.time[i],temperature_2m:hourly.temperature_2m[i],apparent_temperature:null,relative_humidity_2m:null,
+      wind_speed_10m:null,wind_gusts_10m:null,wind_direction_10m:null,pressure_hpa:null,weather_code:hourly.weather_code[i],is_day:hourly.is_day[i],source:"forecast"};
+  }
+
+  function loadPlace(place){
+    state.place=place; state.normals=null; state.forecast=null;
+    $("main").classList.add("loading");
+    setStatus("Loading forecast for "+place.name+"…");
+    var lat=(+place.latitude).toFixed(4), lon=(+place.longitude).toFixed(4);
+    nws("/points/"+lat+","+lon).then(function(pt){
+      var P=pt.properties;
+      return Promise.all([nws(P.forecast), nws(P.forecastHourly), nws(P.forecastGridData).catch(function(){return null;})]).then(function(r){
+        var f=buildForecast(place,pt,r[0],r[1],r[2]);
+        var tz=f.timezone;
+        return nws(P.observationStations).then(function(st){
+          var ids=(st.features||[]).slice(0,3).map(function(x){return x.properties.stationIdentifier;});
+          function tryObs(i){
+            if(i>=ids.length) return Promise.resolve(null);
+            return nws("/stations/"+ids[i]+"/observations/latest").then(function(o){
+              var c=currentFromObs(o,tz); return c||tryObs(i+1);
+            }).catch(function(){ return tryObs(i+1); });
+          }
+          return tryObs(0);
+        }).catch(function(){return null;}).then(function(cur){
+          f.current=cur||currentFromHourly(f.hourly,tz);
+          if(f.current && f.current.is_day==null){
+            var key=f.current.time.slice(0,13);
+            for(var i=0;i<f.hourly.time.length;i++) if(f.hourly.time[i].slice(0,13)===key){ f.current.is_day=f.hourly.is_day[i]; break; }
+          }
+          if(state.place!==place) return;
+          state.forecast=f;
+          $("main").classList.remove("loading");
+          setStatus("");
+          renderAll();
+          loadNormals(place);
+        });
+      });
+    }).catch(function(e){
+      if(state.place!==place) return;
+      $("main").classList.remove("loading");
+      var outside=e&&e.status===404;
+      setStatus(outside?"The National Weather Service covers the United States and its territories only. Try a U.S. town or ZIP code.":"Couldn't reach the National Weather Service just now. Check your connection and try again.",true);
+      if(!state.forecast){
+        $("currentHeading").textContent="Forecast unavailable";
+        $("summary").textContent="Live data couldn't load. Search for a town above to retry. The forecast comes from the National Weather Service.";
+        $("climateChart").innerHTML='<p class="section-note">Historical averages are unavailable until the forecast loads.</p>';
+      }
+    });
+  }
+  function loadNormals(place){
+    loadGeo("normals").then(function(rows){
+      if(state.place!==place) return;
+      var best=null,bd=1e9, cosl=Math.cos(place.latitude*Math.PI/180);
+      for(var i=0;i<rows.length;i++){
+        var dy=rows[i][1]-place.latitude, dx=(rows[i][2]-place.longitude)*cosl, d=dy*dy+dx*dx;
+        if(d<bd){bd=d;best=rows[i];}
+      }
+      if(!best) throw new Error("no station");
+      var miles=Math.sqrt(bd)*69.0;
+      state.normals=[];
+      for(var m=0;m<12;m++) state.normals.push({hi:best[3+m],lo:best[15+m],precip:best[27+m],wet:best[39+m]});
+      state.normalsStation={name:best[0],miles:miles};
+      renderClimate();
+    }).catch(function(){
+      if(state.place!==place) return;
+      $("climateChart").innerHTML='<p class="section-note">Historical averages couldn\'t load right now. The forecast above is unaffected.</p>';
+    });
+  }
   /* ---------- rendering ---------- */
   function placeLabel(p){
     var bits=[];
@@ -457,31 +643,29 @@
     $("currentIcon").innerHTML=icon(c.weather_code,c.is_day,72);
     $("currentTemp").textContent=T(c.temperature_2m);
     $("currentCond").textContent=condText(c.weather_code);
-    $("currentFeels").textContent="Feels like "+Tfull(c.apparent_temperature)+" · High "+T(d.temperature_2m_max[0])+" / Low "+T(d.temperature_2m_min[0])+" today";
+    $("currentFeels").textContent=(c.apparent_temperature!=null?"Feels like "+Tfull(c.apparent_temperature)+" · ":"")+"High "+T(d.temperature_2m_max[0])+" / Low "+T(d.temperature_2m_min[0])+" today";
 
     var rainToday=d.precipitation_probability_max[0];
-    var summary="Right now in "+p.name+" it's "+Tfull(c.temperature_2m).toLowerCase()+" and "+condText(c.weather_code).toLowerCase()+
-      ", with winds "+compass(c.wind_direction_10m)+" at "+W(c.wind_speed_10m)+". Today's high reaches "+T(d.temperature_2m_max[0])+
+    var summary="Right now in "+p.name+" it's "+Tfull(c.temperature_2m)+" and "+condText(c.weather_code).toLowerCase()+
+      (c.wind_speed_10m!=null?", with winds "+(c.wind_direction_10m!=null?compass(c.wind_direction_10m)+" ":"")+"at "+W(c.wind_speed_10m):"")+". Today's high reaches "+T(d.temperature_2m_max[0])+
       " before dropping to "+T(d.temperature_2m_min[0])+" tonight";
     summary+= rainToday!=null ? ", and the chance of precipitation peaks at "+Math.round(rainToday)+"%. " : ". ";
-    var wettest=0; for(var i=1;i<7;i++) if((d.precipitation_probability_max[i]||0)>(d.precipitation_probability_max[wettest]||0)) wettest=i;
-    var warmest=0; for(var j=1;j<7;j++) if(d.temperature_2m_max[j]>d.temperature_2m_max[warmest]) warmest=j;
-    summary+="The warmest of the next seven days is "+fmtDay(parseDate(d.time[warmest]))+" at "+T(d.temperature_2m_max[warmest])+
+    var nSum=Math.min(7,d.time.length);
+    var wettest=0; for(var i=1;i<nSum;i++) if((d.precipitation_probability_max[i]||0)>(d.precipitation_probability_max[wettest]||0)) wettest=i;
+    var warmest=0; for(var j=1;j<nSum;j++) if(d.temperature_2m_max[j]>d.temperature_2m_max[warmest]) warmest=j;
+    summary+="The warmest of the next "+nSum+" days is "+fmtDay(parseDate(d.time[warmest]))+" at "+T(d.temperature_2m_max[warmest])+
       "; the best chance of rain is "+fmtDay(parseDate(d.time[wettest]))+" ("+Math.round(d.precipitation_probability_max[wettest]||0)+"%).";
     $("summary").textContent=summary;
 
-    var uv=d.uv_index_max[0];
-    var uvLabel=uv==null?"":uv<3?"Low":uv<6?"Moderate":uv<8?"High":uv<11?"Very high":"Extreme";
     var details=[
-      ["Humidity",Math.round(c.relative_humidity_2m)+"%",""],
-      ["Wind",W(c.wind_speed_10m),compass(c.wind_direction_10m)+" · gusts "+W(c.wind_gusts_10m)],
-      ["Precipitation today",rainToday!=null?Math.round(rainToday)+"% chance":"—",P(d.precipitation_sum[0])+" expected"],
-      ["UV index (max)",uv!=null?uv.toFixed(1):"—",uvLabel],
-      ["Sunrise",fmtTime(d.sunrise[0]),""],
-      ["Sunset",fmtTime(d.sunset[0]),""],
-      ["Pressure",Math.round(c.pressure_msl)+" hPa",""],
-      ["Tomorrow",T(d.temperature_2m_max[1])+" / "+T(d.temperature_2m_min[1]),condText(d.weather_code[1])]
+      ["Humidity",c.relative_humidity_2m!=null?Math.round(c.relative_humidity_2m)+"%":"—",""],
+      ["Wind",W(c.wind_speed_10m),(c.wind_direction_10m!=null?compass(c.wind_direction_10m):"")+(c.wind_gusts_10m!=null?" · gusts "+W(c.wind_gusts_10m):"")],
+      ["Precipitation today",rainToday!=null?Math.round(rainToday)+"% chance":"—",d.precipitation_sum[0]!=null?P(d.precipitation_sum[0])+" expected":""],
+      ["Sunrise",d.sunrise[0]?fmtTime(d.sunrise[0]):"—","calculated"],
+      ["Sunset",d.sunset[0]?fmtTime(d.sunset[0]):"—","calculated"],
     ];
+    if(c.pressure_hpa!=null) details.push(["Pressure",Math.round(c.pressure_hpa)+" hPa",""]);
+    if(d.time.length>1) details.push(["Tomorrow",T(d.temperature_2m_max[1])+" / "+T(d.temperature_2m_min[1]),condText(d.weather_code[1])]);
     $("details").innerHTML=details.map(function(x){
       return '<div class="detail"><div class="d-label">'+x[0]+'</div><div class="d-value">'+x[1]+'</div>'+(x[2]?'<div class="d-sub">'+x[2]+'</div>':'')+'</div>';
     }).join("");
@@ -525,12 +709,12 @@
   }
 
   function renderDays(){
-    var d=state.forecast.daily;
+    var d=state.forecast.daily, nDays=Math.min(7,d.time.length);
     var weekLo=Math.min.apply(null,d.temperature_2m_min.slice(0,7));
     var weekHi=Math.max.apply(null,d.temperature_2m_max.slice(0,7));
     var span=Math.max(weekHi-weekLo,1);
     var html="";
-    for(var i=0;i<7;i++){
+    for(var i=0;i<nDays;i++){
       var date=parseDate(d.time[i]);
       var left=((d.temperature_2m_min[i]-weekLo)/span*100).toFixed(1);
       var width=((d.temperature_2m_max[i]-d.temperature_2m_min[i])/span*100).toFixed(1);
@@ -579,7 +763,7 @@
           (d.precipitation_probability_max[i]!=null?Math.round(d.precipitation_probability_max[i])+"% chance of precipitation":"")+
           (d.precipitation_sum[i]>0.005?" · "+P(d.precipitation_sum[i])+" expected":"")+
           '<br>Wind to '+W(d.wind_speed_10m_max[i])+', gusts '+W(d.wind_gusts_10m_max[i])+
-          '<br>Sunrise '+fmtTime(d.sunrise[i])+' · Sunset '+fmtTime(d.sunset[i])+
+          (d.sunrise[i]&&d.sunset[i]?'<br>Sunrise '+fmtTime(d.sunrise[i])+' · Sunset '+fmtTime(d.sunset[i]):"")+
         '</div></div>';
     }).join("");
     var best=idx[0], worst=idx[0];
@@ -605,7 +789,8 @@
       return;
     }
     var n=state.normals, p=state.place;
-    $("climateNote").textContent="Thirty years of daily records (1991–2020) from the Open-Meteo archive, averaged by month for "+p.name+".";
+    var stn=state.normalsStation;
+    $("climateNote").textContent="NOAA 1991–2020 U.S. Climate Normals from the nearest station, "+(stn?stn.name+" ("+(stn.miles<1?"under 1 mile":"about "+Math.round(stn.miles)+" miles")+" from "+p.name+")":p.name)+". Wet days are days with at least 0.10 inch of precipitation.";
     var Wd=960,H=300,padL=48,padR=16,padT=24,padB=38;
     var all=n.reduce(function(a,m){return a.concat([m.hi,m.lo]);},[]);
     var lo=Math.floor(Math.min.apply(null,all)/10)*10, hi=Math.ceil(Math.max.apply(null,all)/10)*10;
@@ -674,7 +859,7 @@
     var q=input.value.trim();
     if(q.length<2){ hideResults(); return; }
     debounce=setTimeout(function(){
-      geocode(q.split(",")[0]).then(showResults).catch(function(){ setStatus("Town search couldn't reach Open-Meteo.",true); });
+      geocode(q).then(showResults).catch(function(){ setStatus("Town list couldn't load.",true); });
     },300);
   });
   document.addEventListener("click",function(e){
@@ -685,7 +870,7 @@
     var q=input.value.trim(); if(!q) return;
     hideResults(); setStatus("Searching for "+q+"…");
     var parts=q.split(",").map(function(s){return s.trim();});
-    geocode(parts[0]).then(function(list){
+    geocode(q).then(function(list){
       if(!list.length){ setStatus("No U.S. town matched “"+q+"”. Try a ZIP code or check the spelling.",true); return; }
       var pick=list[0];
       if(parts[1]){
@@ -695,7 +880,7 @@
       }
       input.value=pick.name+(pick.admin1?", "+pick.admin1:"");
       loadPlace(pick);
-    }).catch(function(){ setStatus("Town search couldn't reach Open-Meteo. Try again in a moment.",true); });
+    }).catch(function(){ setStatus("Town list couldn't load. Try again in a moment.",true); });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(chip){
     chip.addEventListener("click",function(){
@@ -704,7 +889,7 @@
       geocode(town).then(function(list){
         var pick=list.filter(function(p){return p.admin1===st;})[0]||list[0];
         if(pick) loadPlace(pick); else setStatus("Couldn't find "+town+".",true);
-      }).catch(function(){ setStatus("Couldn't reach Open-Meteo.",true); });
+      }).catch(function(){ setStatus("Town list couldn't load.",true); });
     });
   });
   $("locateBtn").addEventListener("click",function(){
@@ -728,10 +913,10 @@
   $("unitC").addEventListener("click",function(){ setUnit("C"); });
 
   /* ---------- default town: Marfa, TX ---------- */
-  loadPlace({name:"Marfa",admin1:"Texas",admin2:"Presidio",latitude:30.30973,longitude:-104.02134,elevation:1428,population:1733});
+  loadPlace({name:"Marfa",admin1:"Texas",st:"TX",latitude:30.3107,longitude:-104.0255});
 })();
 </script>
-<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Weather data by Open-Meteo.com (CC BY 4.0).</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
+<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Forecasts: National Weather Service. Town and ZIP lookup: U.S. Census Bureau. Climate averages: NOAA 1991–2020 U.S. Climate Normals. Public domain.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
 document.addEventListener('input',function(e){sync(e.target)},true);
 document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName==='SELECT'||!('value' in t))return;if(t[F]!==t.value){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 function replay(){var els=document.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){var t=els[i],d=false;

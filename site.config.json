@@ -26,13 +26,23 @@
   ],
   "sources": [
     {
-      "name": "Open-Meteo.com forecast, geocoding and historical weather APIs",
-      "url": "https://open-meteo.com/",
-      "note": "weather data licensed CC BY 4.0; based on NOAA and other national weather models. Open-Meteo's free API tier is for non-commercial use."
+      "name": "National Weather Service API (api.weather.gov)",
+      "url": "https://www.weather.gov/documentation/services-web-api",
+      "note": "forecasts, hourly forecasts and station observations (U.S. government work, public domain)"
+    },
+    {
+      "name": "U.S. Census Bureau Gazetteer files",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+      "note": "town and ZIP code lookup, built into this site (public domain)"
+    },
+    {
+      "name": "NOAA NCEI 1991–2020 U.S. Climate Normals",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
+      "note": "monthly average highs, lows, precipitation and wet days from the nearest station (public domain)"
     }
   ],
-  "update_note": "Forecasts load live from Open-Meteo every time you search or open the page.",
+  "update_note": "Forecasts load live from the National Weather Service every time you search or open the page.",
   "disclaimer": "Forecasts are model guidance, not official warnings. For severe weather follow your local National Weather Service office.",
-  "footer_note": "Weather data by Open-Meteo.com (CC BY 4.0).",
-  "privacy_thirdparty": "When you search, your browser sends the town name and then the town's coordinates to Open-Meteo to load the forecast. If you use your location, your browser asks permission first; the coordinates go only to Open-Meteo to look up the forecast."
+  "footer_note": "Forecasts: National Weather Service. Town and ZIP lookup: U.S. Census Bureau. Climate averages: NOAA 1991–2020 U.S. Climate Normals. Public domain.",
+  "privacy_thirdparty": "Town and ZIP search runs in your browser against place lists stored on this site. When you pick a place, your browser sends that place's coordinates to the National Weather Service (api.weather.gov) to load the forecast. If you use your location, your browser asks permission first; the coordinates go only to the National Weather Service to look up the forecast."
 }

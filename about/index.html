@@ -45,8 +45,8 @@ a{color:var(--acc)}.card{background:var(--card);border:1px solid var(--line);bor
 
 <p>Main Street Weather gives small towns the same forecast detail big cities get: current conditions, an hour-by-hour look at the next 24 hours, a 7-day forecast, a weekend outlook and 1991–2020 climate averages for the exact spot you pick.</p><p>Search any U.S. town or ZIP code. Switch between Fahrenheit and Celsius at any time.</p>
 <h2>Where the data comes from</h2>
-<ul><li><a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com forecast, geocoding and historical weather APIs</a> — weather data licensed CC BY 4.0; based on NOAA and other national weather models. Open-Meteo&#x27;s free API tier is for non-commercial use.</li></ul>
-<p class="mut">Forecasts load live from Open-Meteo every time you search or open the page.</p>
+<ul><li><a href="https://www.weather.gov/documentation/services-web-api" rel="noopener">National Weather Service API (api.weather.gov)</a> — forecasts, hourly forecasts and station observations (U.S. government work, public domain)</li><li><a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html" rel="noopener">U.S. Census Bureau Gazetteer files</a> — town and ZIP code lookup, built into this site (public domain)</li><li><a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals" rel="noopener">NOAA NCEI 1991–2020 U.S. Climate Normals</a> — monthly average highs, lows, precipitation and wet days from the nearest station (public domain)</li></ul>
+<p class="mut">Forecasts load live from the National Weather Service every time you search or open the page.</p>
 <h2>Accuracy and corrections</h2>
 <p>We show figures as the official sources publish them and never add made-up numbers. Sources can revise their data, so always confirm anything important with the original source linked above. Forecasts are model guidance, not official warnings. For severe weather follow your local National Weather Service office.</p>
 <p>Spotted a mistake? <a href="/contact/">Tell us</a> and we will fix it.</p>
@@ -54,7 +54,7 @@ a{color:var(--acc)}.card{background:var(--card);border:1px solid var(--line);bor
 <p>Main Street Weather is published by DRV Staffing LLC. It is free to use, needs no account, and is supported by advertising.</p>
 
 </main>
-<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Weather data by Open-Meteo.com (CC BY 4.0).</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
+<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Forecasts: National Weather Service. Town and ZIP lookup: U.S. Census Bureau. Climate averages: NOAA 1991–2020 U.S. Climate Normals. Public domain.</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
 document.addEventListener('input',function(e){sync(e.target)},true);
 document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName==='SELECT'||!('value' in t))return;if(t[F]!==t.value){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 function replay(){var els=document.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){var t=els[i],d=false;
