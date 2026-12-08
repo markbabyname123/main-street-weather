@@ -1,0 +1,9 @@
+{
+ "result": "checked",
+ "endpoints": {
+  "geocoding": "ok",
+  "forecast": "ok",
+  "archive": "ok"
+ },
+ "checked_utc": "2026-12-08T07:32:39Z"
+}

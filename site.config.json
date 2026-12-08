@@ -1,0 +1,38 @@
+{
+  "publisher": "DRV Staffing LLC",
+  "contact_email": "daniel@drvstaffing.com",
+  "adsense_client": "ca-pub-XXXXXXXXXXXXXXXX",
+  "adsense_slots": {
+    "top": "",
+    "mid": "",
+    "bottom": ""
+  },
+  "legal_date": "2026-12-08",
+  "name": "Main Street Weather",
+  "slug": "main-street-weather",
+  "site_url": "https://main-street-weather.pages.dev",
+  "ga4_id": "G-FRPEEB9XNG",
+  "indexnow_key": "462d2597ad592a8ff1e6d305aa78e0d7",
+  "description": "Hyperlocal weather for small towns: current conditions, the next 24 hours, a 7-day forecast, the weekend outlook and 30-year climate averages for any U.S. town or ZIP code.",
+  "og_tagline": "Forecasts, weekend outlook and 30-year climate averages for every small town",
+  "theme_color": "#2563eb",
+  "favicon_text": "☀",
+  "jsonld_type": "WebApplication",
+  "app_category": "WeatherApplication",
+  "changefreq": "daily",
+  "about_paras": [
+    "Main Street Weather gives small towns the same forecast detail big cities get: current conditions, an hour-by-hour look at the next 24 hours, a 7-day forecast, a weekend outlook and 1991–2020 climate averages for the exact spot you pick.",
+    "Search any U.S. town or ZIP code. Switch between Fahrenheit and Celsius at any time."
+  ],
+  "sources": [
+    {
+      "name": "Open-Meteo.com forecast, geocoding and historical weather APIs",
+      "url": "https://open-meteo.com/",
+      "note": "weather data licensed CC BY 4.0; based on NOAA and other national weather models. Open-Meteo's free API tier is for non-commercial use."
+    }
+  ],
+  "update_note": "Forecasts load live from Open-Meteo every time you search or open the page.",
+  "disclaimer": "Forecasts are model guidance, not official warnings. For severe weather follow your local National Weather Service office.",
+  "footer_note": "Weather data by Open-Meteo.com (CC BY 4.0).",
+  "privacy_thirdparty": "When you search, your browser sends the town name and then the town's coordinates to Open-Meteo to load the forecast. If you use your location, your browser asks permission first; the coordinates go only to Open-Meteo to look up the forecast."
+}
