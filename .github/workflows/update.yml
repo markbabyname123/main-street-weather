@@ -20,8 +20,8 @@ jobs:
     env:
       CF_TOKEN_SET: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Refresh data (skips gracefully if a source or key is unavailable; the site keeps its current data)
         if: github.event_name != 'push'
