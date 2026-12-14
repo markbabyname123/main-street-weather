@@ -66,13 +66,13 @@ privacy = shell(f"Privacy Policy | {name}", "Privacy Policy", f"""
 <h2>Changes</h2>
 <p>If this policy changes, we will update the date at the top of this page.</p>
 <h2>Contact</h2>
-<p>Questions about privacy: <a href="mailto:{E(mail)}?subject={E(name)}%20privacy">{E(mail)}</a></p>
+<p>Questions about privacy: <!--email_off--><a href="mailto:{E(mail)}?subject={E(name)}%20privacy">{E(mail)}</a><!--email_on--></p>
 """)
 
 contact = shell(f"Contact | {name}", f"Contact {name}", f"""
 <p>Questions, corrections, data suggestions or advertising inquiries are welcome. Email is the fastest way to reach us.</p>
-<div class="card"><p><b>Email:</b> <a href="mailto:{E(mail)}?subject={E(name)}">{E(mail)}</a></p>
-<p><a class="btn" href="mailto:{E(mail)}?subject={E(name)}">Send us an email</a></p></div>
+<div class="card"><p><b>Email:</b> <!--email_off--><a href="mailto:{E(mail)}?subject={E(name)}">{E(mail)}</a><!--email_on--></p>
+<p><!--email_off--><a class="btn" href="mailto:{E(mail)}?subject={E(name)}">Send us an email</a><!--email_on--></p></div>
 <p class="mut">Please include the page and the item you are writing about. We usually reply within two business days. {E(cfg.get("contact_note",""))}</p>
 <p class="mut">Published by {E(pub)}.</p>
 """)
