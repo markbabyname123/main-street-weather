@@ -1,6 +1,6 @@
 // 301 the old free address to the custom domain (same path and query).
 // Only the exact old host is redirected; the custom domain, preview URLs and everything else pass through.
-// _routes.json limits this function to "/" (plus any API routes) so it costs almost no Functions requests.
+// _routes.json runs this function on every path (plus any API routes) so it costs almost no Functions requests.
 const OLD_HOST = "main-street-weather.pages.dev";
 const NEW_ORIGIN = "https://mainstreetweather.com";
 export function onRequest(context) {

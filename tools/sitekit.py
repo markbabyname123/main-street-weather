@@ -243,7 +243,7 @@ def build():
             shutil.copytree(src, os.path.join(dist, name))
         else:
             shutil.copy2(src, os.path.join(dist, name))
-    open(os.path.join(dist, "_routes.json"), "w").write('{"version":1,"include":["/"],"exclude":[]}')  # Functions (old-address 301) run only for "/"
+    open(os.path.join(dist, "_routes.json"), "w").write('{"version":1,"include":["/*"],"exclude":[]}')  # Functions (old-address 301) run on every path, so every old pages.dev URL 301s to the custom domain
     print(f"built dist/ for {cfg['site_url']}  ads={'ON' if ads_on(cfg) else 'OFF (placeholder)'}  ga4={cfg.get('ga4_id') or 'none'}")
 
 
